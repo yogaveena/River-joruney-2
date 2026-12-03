@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>G0133: River Journey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Main HTML5 Canvas -->
+    <canvas id="game-canvas" aria-label="G0133: River Journey Canvas"></canvas>
+
+    <!-- Top Gameplay HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-left">
+        <div class="hud-pill hud-level">
+          <span class="hud-label">LEVEL</span>
+          <span id="hud-level-text" class="hud-value">1/5 Peaceful River</span>
+        </div>
+        <div class="hud-pill hud-lives" title="Boat Hull Lives">
+          <span class="hud-label">LIVES</span>
+          <span id="hud-lives-icons" class="lives-icons">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-pill hud-score">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score-text" class="hud-value">0</span>
+        </div>
+        <div class="hud-pill hud-timer">
+          <span class="hud-label">TIME</span>
+          <span id="hud-timer-text" class="hud-value">00:00</span>
+        </div>
+        <div id="hud-objective-pill" class="hud-pill hud-objective">
+          <span class="hud-label">GOAL</span>
+          <span id="hud-objective-text" class="hud-value">Reach Dock</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-touch-toggle" class="icon-btn" type="button" title="Toggle On-Screen Touch Controls" aria-label="Toggle Touch Controls">🎮</button>
+        <button id="btn-sound-hud" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause Game (P or Esc)" aria-label="Pause Game">⏸️</button>
+      </div>
+    </header>
+
+    <!-- In-Game River Progress Bar (Right Edge) -->
+    <div id="river-progress" class="river-progress hidden" aria-hidden="true">
+      <div class="progress-flag">🏁</div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+        <div id="progress-boat-marker" class="progress-boat-marker">⛵</div>
+      </div>
+      <div class="progress-start">⚓</div>
+    </div>
+
+    <!-- Objective Toast Banner -->
+    <div id="toast-banner" class="toast-banner hidden" role="status"></div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div id="joystick-zone" class="joystick-zone" aria-label="Steering Joystick">
+        <div class="joystick-base">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <span class="touch-hint">STEER</span>
+      </div>
+
+      <div class="touch-actions">
+        <button id="btn-touch-boost" class="touch-boost-btn" type="button" aria-label="Paddle Boost">
+          <span class="boost-icon">💨</span>
+          <span class="boost-label">BOOST</span>
+          <span id="boost-cooldown-overlay" class="boost-cooldown"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <section id="screen-menu" class="overlay-screen">
+      <div class="wood-panel menu-panel">
+        <div class="game-badge">G0133</div>
+        <h1 class="game-title">River Journey</h1>
+        <p class="game-subtitle">Navigate wild currents, uncover hidden routes, and conquer five treacherous rivers!</p>
+
+        <div class="menu-stats-bar">
+          <div class="stat-chip"><span>⭐ Stars:</span> <strong id="menu-total-stars">0 / 15</strong></div>
+          <div class="stat-chip"><span>🏆 Best Total:</span> <strong id="menu-total-score">0</strong></div>
+          <div class="stat-chip"><span>🔓 Unlocked:</span> <strong id="menu-unlocked-count">1 / 5</strong></div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btn-play-continue" class="btn btn-primary btn-lg" type="button">⛵ Start Adventure</button>
+          <button id="btn-open-levels" class="btn btn-secondary" type="button">🗺️ Level Select</button>
+          <button id="btn-open-howto" class="btn btn-wood" type="button">🧭 Controls &amp; Guide</button>
+        </div>
+
+        <div class="menu-footer">
+          <button id="btn-sound-menu" class="btn btn-small btn-wood" type="button">🔊 Sound: ON</button>
+          <button id="btn-reset-save" class="btn btn-small btn-danger-ghost" type="button">🗑️ Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY MODAL -->
+    <section id="screen-howto" class="overlay-screen hidden">
+      <div class="wood-panel howto-panel">
+        <h2>🧭 Captain's Guide</h2>
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>🕹️ Controls</h3>
+            <p><strong>Desktop:</strong> <code>WASD</code> or <code>Arrow Keys</code> to steer your boat. Press <code>Space</code> or <code>Shift</code> for a Paddle Boost! <code>P</code> or <code>Esc</code> to pause.</p>
+            <p><strong>Mobile / Touch:</strong> Drag the left thumbstick to steer smoothly in any direction, and tap <strong>BOOST</strong> to surge past rapids.</p>
+          </div>
+          <div class="howto-card">
+            <h3>🌊 River Hazards</h3>
+            <p><strong>Rocks &amp; Logs:</strong> Avoid mossy boulders and drifting timber logs or lose a life.</p>
+            <p><strong>Whirlpools &amp; Currents:</strong> Strong currents push your boat; whirlpools pull you toward their spinning core—use Boost to escape!</p>
+          </div>
+          <div class="howto-card">
+            <h3>💎 Secrets &amp; Goals</h3>
+            <p><strong>Coins &amp; Chests:</strong> Collect shimmering coins and golden chests for high scores.</p>
+            <p><strong>Hidden Routes:</strong> Sail through leafy vine curtains to uncover secret channels and treasures!</p>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-howto-back" class="btn btn-primary" type="button">Got It, Cast Off!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION SCREEN -->
+    <section id="screen-levels" class="overlay-screen hidden">
+      <div class="wood-panel levels-panel">
+        <div class="panel-header">
+          <h2>🗺️ Select River Expedition</h2>
+          <button id="btn-levels-back" class="btn btn-small btn-wood" type="button">← Back</button>
+        </div>
+        <div id="levels-grid" class="levels-grid">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE SCREEN -->
+    <section id="screen-pause" class="overlay-screen hidden">
+      <div class="wood-panel modal-panel">
+        <h2>⏸️ Anchors Dropped</h2>
+        <p id="pause-level-name" class="modal-sub">Level 1: Peaceful River</p>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn btn-primary" type="button">▶️ Resume Voyage</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">🔄 Restart Level</button>
+          <button id="btn-pause-levels" class="btn btn-wood" type="button">🗺️ Level Select</button>
+          <button id="btn-pause-menu" class="btn btn-wood" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL WIN SCREEN -->
+    <section id="screen-win" class="overlay-screen hidden">
+      <div class="wood-panel modal-panel win-panel">
+        <div id="win-stars" class="win-stars">⭐⭐⭐</div>
+        <h2 id="win-title">Harbor Reached!</h2>
+        <p id="win-subtitle" class="modal-sub">Peaceful River Cleared</p>
+
+        <div class="summary-grid">
+          <div class="summary-item"><span>Score</span><strong id="win-score">0</strong></div>
+          <div class="summary-item"><span>Time</span><strong id="win-time">00:00</strong></div>
+          <div class="summary-item"><span>Coins</span><strong id="win-coins">0 / 0</strong></div>
+          <div class="summary-item"><span>Secrets / Chests</span><strong id="win-secrets">0 / 0</strong></div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btn-next-level" class="btn btn-primary btn-lg" type="button">⛵ Next River →</button>
+          <button id="btn-win-replay" class="btn btn-secondary" type="button">🔄 Replay Level</button>
+          <button id="btn-win-levels" class="btn btn-wood" type="button">🗺️ Level Select</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="screen-gameover" class="overlay-screen hidden">
+      <div class="wood-panel modal-panel gameover-panel">
+        <div class="gameover-icon">🪵💥</div>
+        <h2>Boat Wrecked!</h2>
+        <p id="gameover-reason" class="modal-sub">The river claimed your vessel.</p>
+
+        <div class="summary-grid">
+          <div class="summary-item"><span>Score</span><strong id="gameover-score">0</strong></div>
+          <div class="summary-item"><span>Distance</span><strong id="gameover-distance">0%</strong></div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btn-retry" class="btn btn-primary btn-lg" type="button">🔄 Try Again</button>
+          <button id="btn-gameover-levels" class="btn btn-wood" type="button">🗺️ Level Select</button>
+          <button id="btn-gameover-menu" class="btn btn-wood" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPAIGN VICTORY SCREEN (ALL 5 LEVELS COMPLETE) -->
+    <section id="screen-campaign-win" class="overlay-screen hidden">
+      <div class="wood-panel modal-panel campaign-panel">
+        <div class="win-stars">👑⛵🏆</div>
+        <h2>Master of the Rivers!</h2>
+        <p class="modal-sub">You conquered all 5 rivers and claimed the Final River Treasure!</p>
+        <div class="summary-grid">
+          <div class="summary-item"><span>Campaign Score</span><strong id="campaign-score">0</strong></div>
+          <div class="summary-item"><span>Total Stars</span><strong id="campaign-stars">15 / 15</strong></div>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-campaign-levels" class="btn btn-primary" type="button">🗺️ Replay Any Level</button>
+          <button id="btn-campaign-menu" class="btn btn-wood" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
