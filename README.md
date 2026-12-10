@@ -28,3 +28,26 @@ A fun 2D river adventure game where players navigate wild currents, discover hid
 ## 🎯 Objective
 
 Navigate through the rivers, avoid obstacles, collect stars, and complete all five levels!
+## 🏆 River Level Overview
+
+The game includes five river adventures:
+
+1. Peaceful River
+2. River Adventure 2
+3. River Adventure 3
+4. River Adventure 4
+5. Final River Challenge
+
+## ⭐ Progress System
+
+- Collect stars during gameplay.
+- Track your campaign score.
+- Complete levels to unlock new challenges.
+- Aim to conquer all five rivers!
+
+## 🔮 Future Improvements
+
+- More river environments
+- New obstacles
+- Additional challenges
+- Enhanced sound effects
