@@ -65,3 +65,17 @@ The game includes five river adventures:
 - [ ] New gameplay challenges
 - [ ] Improved visual effects
 - [ ] Additional sound effects
+## 👩‍💻 Developer
+
+Created as a personal game development project.
+
+## 🛠️ Development Details
+
+- Game Type: 2D River Adventure
+- Platform: Web Browser
+- Language: JavaScript
+- Structure: HTML, CSS and JavaScript
+
+## 🌟 Project Goal
+
+To create an enjoyable river adventure experience with multiple levels, challenges and progression.
