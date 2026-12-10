@@ -105,3 +105,18 @@ The game is playable through GitHub Pages.
 ## 🚀 Deployment
 
 The project is hosted using GitHub Pages and can be played directly in a web browser.
+## 📖 How to Play
+
+1. Open the River Journey game.
+2. Start a new adventure.
+3. Choose an available river level.
+4. Navigate through the river.
+5. Avoid obstacles and collect rewards.
+6. Complete the level to continue your journey.
+
+## 💡 Player Tips
+
+- Watch the river path carefully.
+- Pay attention to obstacles.
+- Explore each level.
+- Try to improve your score.
