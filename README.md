@@ -145,3 +145,15 @@ The project is hosted using GitHub Pages and can be played directly in a web bro
 ## 🎯 Main Objective
 
 Explore the rivers, overcome challenges and complete your adventure!
+## 🧪 Testing Checklist
+
+- [x] Game loads in browser
+- [x] Main menu buttons respond
+- [x] Start Adventure works
+- [ ] Test all river levels
+- [ ] Test all keyboard controls
+- [ ] Test gameplay on mobile
+
+## 🔧 Maintenance
+
+Future updates will focus on gameplay improvements, bug fixes and new challenges.
