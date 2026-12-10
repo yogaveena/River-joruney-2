@@ -79,3 +79,16 @@ Created as a personal game development project.
 ## 🌟 Project Goal
 
 To create an enjoyable river adventure experience with multiple levels, challenges and progression.
+## 🎮 Gameplay Experience
+
+River Journey is designed to provide:
+
+- Easy-to-understand gameplay
+- Multiple stages of progression
+- Interactive river exploration
+- Challenges that test navigation skills
+- A rewarding level completion experience
+
+## 📌 Project Status
+
+The game is playable through GitHub Pages.
