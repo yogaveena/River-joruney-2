@@ -169,3 +169,16 @@ Future updates will focus on gameplay improvements, bug fixes and new challenges
 ## 🔧 Maintenance
 
 Future updates will focus on gameplay improvements, bug fixes and new challenges.
+## 📌 Version History
+
+### Version 1.0
+- Initial game release
+- Main menu implementation
+- River adventure gameplay
+- Multiple game levels
+- GitHub Pages deployment
+
+### Future Versions
+- Gameplay refinements
+- New features
+- Bug fixes
