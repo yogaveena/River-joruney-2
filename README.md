@@ -157,3 +157,15 @@ Explore the rivers, overcome challenges and complete your adventure!
 ## 🔧 Maintenance
 
 Future updates will focus on gameplay improvements, bug fixes and new challenges.
+## 🧪 Testing Checklist
+
+- [x] Game loads in browser
+- [x] Main menu buttons respond
+- [x] Start Adventure works
+- [ ] Test all river levels
+- [ ] Test all keyboard controls
+- [ ] Test gameplay on mobile
+
+## 🔧 Maintenance
+
+Future updates will focus on gameplay improvements, bug fixes and new challenges.
