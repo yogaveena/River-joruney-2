@@ -199,3 +199,13 @@ If you find an issue:
 3. Suggest a possible improvement.
 
 Thank you for supporting River Journey!
+## 🐛 Known Issues
+
+No confirmed issues are currently documented.
+
+## 🔍 Quality Improvements
+
+- Check menu interactions regularly.
+- Verify level progression.
+- Test gameplay after updates.
+- Maintain compatibility with modern browsers.
