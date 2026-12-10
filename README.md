@@ -92,3 +92,16 @@ River Journey is designed to provide:
 ## 📌 Project Status
 
 The game is playable through GitHub Pages.
+## 📁 Project Structure
+
+- `index.html` – Main game page
+- `styles.css` – Game styling
+- `main.js` – Main game logic
+- `engine.js` – Game engine
+- `renderer.js` – Game rendering
+- `audio.js` – Audio management
+- `levels.js` – Level information
+
+## 🚀 Deployment
+
+The project is hosted using GitHub Pages and can be played directly in a web browser.
