@@ -51,3 +51,17 @@ The game includes five river adventures:
 - New obstacles
 - Additional challenges
 - Enhanced sound effects
+## 🗺️ Development Roadmap
+
+### Completed
+- [x] Main menu
+- [x] Five river levels
+- [x] Star collection system
+- [x] Campaign progression
+- [x] Game documentation
+
+### Planned
+- [ ] More river environments
+- [ ] New gameplay challenges
+- [ ] Improved visual effects
+- [ ] Additional sound effects
