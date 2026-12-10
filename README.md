@@ -182,3 +182,10 @@ Future updates will focus on gameplay improvements, bug fixes and new challenges
 - Gameplay refinements
 - New features
 - Bug fixes
+## 🔄 Future Development
+
+- Improve game performance
+- Enhance river environments
+- Add new gameplay challenges
+- Improve user experience
+- Expand the adventure levels
