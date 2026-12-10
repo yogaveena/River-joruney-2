@@ -209,3 +209,18 @@ No confirmed issues are currently documented.
 - Verify level progression.
 - Test gameplay after updates.
 - Maintain compatibility with modern browsers.
+## 📋 Project Summary
+
+River Journey is a browser-based 2D adventure game built using web technologies.
+
+### Project Highlights
+- Interactive gameplay
+- River exploration
+- Multiple stages
+- Browser-based access
+
+### Learning Outcomes
+- JavaScript game development
+- HTML and CSS integration
+- Game logic implementation
+- Git and GitHub version control
