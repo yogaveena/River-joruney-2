@@ -189,3 +189,13 @@ Future updates will focus on gameplay improvements, bug fixes and new challenges
 - Add new gameplay challenges
 - Improve user experience
 - Expand the adventure levels
+## 🤝 Contributions
+
+Suggestions and feedback are welcome!
+
+If you find an issue:
+1. Identify the problem.
+2. Describe how it affects gameplay.
+3. Suggest a possible improvement.
+
+Thank you for supporting River Journey!
