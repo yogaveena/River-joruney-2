@@ -120,3 +120,17 @@ The project is hosted using GitHub Pages and can be played directly in a web bro
 - Pay attention to obstacles.
 - Explore each level.
 - Try to improve your score.
+## ⚙️ Technical Information
+
+### Frontend
+- HTML5 for page structure
+- CSS3 for visual design
+- JavaScript for game interactions
+
+### Browser Compatibility
+- Designed for modern web browsers
+- Runs without a separate installation
+
+### Hosting
+- GitHub repository
+- GitHub Pages deployment
