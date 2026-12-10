@@ -134,3 +134,14 @@ The project is hosted using GitHub Pages and can be played directly in a web bro
 ### Hosting
 - GitHub repository
 - GitHub Pages deployment
+## ✨ Game Highlights
+
+- Interactive 2D river adventure
+- Multiple levels to explore
+- Browser-based gameplay
+- Simple and accessible controls
+- Score and reward progression
+
+## 🎯 Main Objective
+
+Explore the rivers, overcome challenges and complete your adventure!
