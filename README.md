@@ -224,3 +224,12 @@ River Journey is a browser-based 2D adventure game built using web technologies.
 - HTML and CSS integration
 - Game logic implementation
 - Git and GitHub version control
+## 🎉 Final Project Note
+
+River Journey is a completed learning project built with HTML, CSS and JavaScript.
+
+This project represents the journey of exploring web development, game design and programming.
+
+Thank you for playing River Journey!
+
+**Made with passion and creativity. 🚣‍♀️**
